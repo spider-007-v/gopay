@@ -58,6 +58,18 @@ func NewClientV3(appid, privateKey string, isProd bool) (client *ClientV3, err e
 	return client, nil
 }
 
+// 配置支付宝公钥，公钥模式使用，证书模式请使用SetCert。
+// alipayPublicCertContent：支付宝公钥证书文件内容
+func (a *ClientV3) SetPublicKey(alipayPublicCertContent []byte) (err error) {
+	// alipay public key
+	pubKey, err := xpem.DecodePublicKey(alipayPublicCertContent)
+	if err != nil {
+		return fmt.Errorf("decode alipayPublicCertContent err: %w", err)
+	}
+	a.aliPayPublicKey = pubKey
+	return nil
+}
+
 // 应用公钥证书内容设置 app_cert_sn、alipay_root_cert_sn、alipay_cert_sn
 // appCertContent：应用公钥证书文件内容
 // alipayRootCertContent：支付宝根证书文件内容
